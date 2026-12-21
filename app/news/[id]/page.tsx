@@ -6,11 +6,12 @@ import { ArrowLeft, CalendarDays } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
 import { galleryUrls, isBambooLinkPost, isWildLinkOtterPost, mediaUrl, type Post } from "../../lib/content";
 import { publishVolunTogether } from "../../lib/publish-volun-together";
+import { publishDigitalSafety } from "../../lib/publish-digital-safety";
 
 export const dynamic = "force-dynamic";
 
 async function getPost(id: string): Promise<Post | null> {
-  try { if(id==='22') await publishVolunTogether(env.DB); return await env.DB.prepare("SELECT * FROM posts WHERE id=? AND status='published'").bind(Number(id)).first<Post>(); }
+  try { await publishDigitalSafety(env.DB); if(id==='22') await publishVolunTogether(env.DB); return await env.DB.prepare("SELECT * FROM posts WHERE id=? AND status='published'").bind(Number(id)).first<Post>(); }
   catch { return null; }
 }
 

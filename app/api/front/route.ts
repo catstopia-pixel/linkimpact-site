@@ -4,6 +4,7 @@ import locations from "../../front/story-map.json";
 import { renderFront } from "../../front/render";
 import { defaultFrontSettings, type Post } from "../../lib/content";
 import { publishVolunTogether } from "../../lib/publish-volun-together";
+import { publishDigitalSafety } from "../../lib/publish-digital-safety";
 export const dynamic="force-dynamic";
 export async function GET(request: Request) {
  try {
@@ -12,6 +13,7 @@ export async function GET(request: Request) {
    return new Response('Unable to load LINKIMPACT. Please try again.', {status:503,headers:{'Retry-After':'30','X-Linkimpact-Error':'missing-db-binding'}});
   }
   await publishVolunTogether(env.DB);
+  await publishDigitalSafety(env.DB);
   const [posts,settings]=await Promise.all([
    env.DB.prepare("SELECT * FROM posts WHERE status='published' ORDER BY is_pinned DESC,created_at DESC").all<Post>(),
    env.DB.prepare("SELECT key,value FROM front_settings").all<{key:string;value:string}>(),
