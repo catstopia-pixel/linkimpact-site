@@ -59,8 +59,8 @@ test('Data-first page has 27 report-derived taxa and a bilingual cooperation lan
  assert.ok(records.every(r=>r.hasReportDate||r.date==='2026.11.07–08'));
  assert.equal(records.filter(r=>r.image).length,8);
  assert.ok(records.filter(r=>r.image).every(r=>r.image.startsWith('https://')&&r.credit?.licenseUrl.startsWith('https://creativecommons.org/')));
- assert.match(page,/object-position:50% 30%/);
- assert.match(page,/photo-01.webp/);
+ assert.match(page,/object-position:50% 38%/);
+ assert.match(page,/exhibition-visitors.webp/);
  assert.match(page,/href="\/partnership\/cooperation\?lang=ko"/);
  const landing=fs.readFileSync('app/partnership/cooperation/template.html','utf8');
  assert.match(landing,/href="\/partnership\?lang=ko"/);
