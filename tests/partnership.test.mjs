@@ -45,3 +45,26 @@ test('Public PDF is available in both languages, with no source report attachmen
  assert.ok(pdf.length>10000 && pdf.length<1000000);
  assert.match(page,/민감 위치 및 개인 작성자 정보 제외/);
 });
+
+test('Data-first page has 27 report-derived taxa and a bilingual cooperation landing',()=>{
+ const records=JSON.parse(page.match(/<script type="application\/json" id="species-data">([\s\S]*?)<\/script>/)[1]);
+ assert.equal(records.length,27);
+ assert.equal(records.filter(r=>r.kind==='bird').length,23);
+ assert.equal(records.filter(r=>r.kind==='mammal').length,4);
+ assert.equal(records.filter(r=>r.protected).length,4);
+ assert.equal(records.filter(r=>r.hasReportDate).length,19);
+ assert.equal(records.find(r=>r.ko==='삵').evidence[0],'흔적 · 배설물');
+ assert.equal(records.find(r=>r.ko==='삵').date,'2026.11.08');
+ assert.equal(records.find(r=>r.ko==='황조롱이').hasReportDate,false);
+ assert.ok(records.every(r=>r.hasReportDate||r.date==='2026.11.07–08'));
+ assert.equal(records.filter(r=>r.image).length,8);
+ assert.ok(records.filter(r=>r.image).every(r=>r.image.startsWith('https://')&&r.credit?.licenseUrl.startsWith('https://creativecommons.org/')));
+ assert.match(page,/object-position:50% 38%/);
+ assert.match(page,/\.species-image\{[^}]*aspect-ratio:4\/3;overflow:hidden/);
+ assert.match(page,/\.species-card img\{[^}]*height:100%;aspect-ratio:4\/3/);
+ assert.match(page,/exhibition-visitors.webp/);
+ assert.match(page,/href="\/partnership\/cooperation\?lang=ko"/);
+ const landing=fs.readFileSync('app/partnership/cooperation/template.html','utf8');
+ assert.match(landing,/href="\/partnership\?lang=ko"/);
+ assert.match(landing,/기업협력 문의하기/);
+});
