@@ -1,3 +1,4 @@
+import { updateSafetyMedia } from "./publish-activity-updates";
 
 export const digitalSafetyArticle = {
   "type": "activity",
@@ -24,6 +25,7 @@ const relatedCondition=`status='published' AND (
 
 /** Insert only when no related published article exists; never overwrite an existing post. */
 export async function publishDigitalSafety(db:D1Database) {
+ await updateSafetyMedia(db);
  if(await db.prepare('SELECT value FROM front_settings WHERE key=?').bind(key).first()) return;
  if(await db.prepare('SELECT id FROM posts WHERE '+relatedCondition+' LIMIT 1').first()) return;
  const a=digitalSafetyArticle,now=new Date().toISOString();

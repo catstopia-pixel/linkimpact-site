@@ -5,6 +5,7 @@ import { renderFront } from "../../front/render";
 import { defaultFrontSettings, type Post } from "../../lib/content";
 import { publishVolunTogether } from "../../lib/publish-volun-together";
 import { publishDigitalSafety } from "../../lib/publish-digital-safety";
+import { publishEditorialArticles } from "../../lib/publish-activity-updates";
 export const dynamic="force-dynamic";
 export async function GET(request: Request) {
  try {
@@ -14,6 +15,7 @@ export async function GET(request: Request) {
   }
   await publishVolunTogether(env.DB);
   await publishDigitalSafety(env.DB);
+  await publishEditorialArticles(env.DB);
   const [posts,settings]=await Promise.all([
    env.DB.prepare("SELECT * FROM posts WHERE status='published' ORDER BY is_pinned DESC,created_at DESC").all<Post>(),
    env.DB.prepare("SELECT key,value FROM front_settings").all<{key:string;value:string}>(),

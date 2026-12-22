@@ -367,6 +367,8 @@ export async function getPublishedPosts(type?: string, limit = 12) {
   try {
     const { publishDigitalSafety } = await import('./publish-digital-safety');
     await publishDigitalSafety(env.DB);
+    const { publishEditorialArticles } = await import('./publish-activity-updates');
+    await publishEditorialArticles(env.DB);
     await ensureSovacNotices();
     const query = type
       ? env.DB.prepare("SELECT * FROM posts WHERE status = 'published' AND type = ? ORDER BY is_pinned DESC, created_at DESC LIMIT ?").bind(type, limit)
