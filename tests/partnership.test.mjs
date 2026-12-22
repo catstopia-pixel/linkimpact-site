@@ -60,6 +60,8 @@ test('Data-first page has 27 report-derived taxa and a bilingual cooperation lan
  assert.equal(records.filter(r=>r.image).length,8);
  assert.ok(records.filter(r=>r.image).every(r=>r.image.startsWith('https://')&&r.credit?.licenseUrl.startsWith('https://creativecommons.org/')));
  assert.match(page,/object-position:50% 38%/);
+ assert.match(page,/\.species-image\{[^}]*aspect-ratio:4\/3;overflow:hidden/);
+ assert.match(page,/\.species-card img\{[^}]*height:100%;aspect-ratio:4\/3/);
  assert.match(page,/exhibition-visitors.webp/);
  assert.match(page,/href="\/partnership\/cooperation\?lang=ko"/);
  const landing=fs.readFileSync('app/partnership/cooperation/template.html','utf8');
