@@ -13,10 +13,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.13.0'
-      - run: npm ci
+      - name: Install isolated QA dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/qa-tools" --no-package-lock --no-audit --no-fund playwright@1.56.1 typescript@5.9.3
+          ln -s "$RUNNER_TEMP/qa-tools/node_modules" node_modules
       - run: node --test tests/partnership.test.mjs
-      - run: npm install --no-save --package-lock=false playwright@1.56.1
-      - run: npx playwright install --with-deps chromium
+      - name: Select browser
+        run: |
+          if command -v google-chrome >/dev/null; then
+            echo "QA_CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
       - run: node scripts/qa-partnership.mjs
       - uses: actions/upload-artifact@v4
         if: always()

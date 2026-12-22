@@ -9,13 +9,13 @@ const template=fs.readFileSync('app/front/template.html','utf8');
 const article={id:1,status:'published',type:'activity',category:'NatureLens',title_ko:'보이지 않는 생명',title_en:'INVISIBLE LIFE',excerpt_ko:'생물다양성 기록 활동',excerpt_en:'Biodiversity recording',content_ko:'현장 조사',content_en:'Field survey',event_date:'2026-12-13',created_at:'2026-12-13',image_key:null,gallery_json:'[]'};
 const home=renderFront(template,[],[article],{});
 const partnership=fs.readFileSync('app/partnership/template.html','utf8');
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.QA_CHROME||undefined});
 fs.mkdirSync('qa-screenshots',{recursive:true});
 try{
 for(const width of [320,390,768,1024,1440]){
  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce',acceptDownloads:true});
  await page.route('**/*',async route=>{
- const url=new URL(route.request().url);
+ const url=new URL(route.request().url());
  if(url.hostname!=='local.test')return route.abort();
  if(url.pathname==='/')return route.fulfill({contentType:'text/html; charset=UTF-8',body:home});
  if(url.pathname==='/partnership')return route.fulfill({contentType:'text/html; charset=UTF-8',body:partnership.replace('<html lang="ko">','<html lang="'+(url.searchParams.get('lang')==='en'?'en':'ko')+'">')});
