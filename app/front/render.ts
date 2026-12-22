@@ -30,7 +30,7 @@ export function renderFront(template:string, locations:Location[], posts:Post[],
   return `<section class="drawer" id="detail-${p.id}" data-story-id="${p.id}" aria-labelledby="detail-title-${p.id}"><a class="drawer-close" aria-label="Close" href="#home">×</a><aside class="drawer-map" ${l?`data-lat="${l.lat}" data-lng="${l.lng}" data-place-ko="${escape(l.place_ko)}" data-place-en="${escape(l.place_en)}" data-zoom="11"`:''} style="background:linear-gradient(145deg,#08372f,#176958)">${l?`<div class="chapter-map" id="chapter-map-${p.id}" aria-hidden="true"></div>`:''}<div class="map-pin"><span class="pin-box"></span>${bilingual(l?.place_ko||p.category,l?.place_en||p.category)}</div><div class="map-topline"><div><div class="eyebrow">LINKIMPACT · ACTIVITY</div><div class="place">${bilingual(l?.place_ko||p.category,l?.place_en||p.category)}</div></div><div class="map-zoom-status"></div></div></aside><article class="article"><div class="article-inner"><div class="tags"><span class="tag">${escape(p.category)}</span><span class="tag light">${date}</span></div><h1 id="detail-title-${p.id}">${title}</h1><h2>${bilingual(p.excerpt_ko,p.excerpt_en)}</h2>${p.image_key?`<figure class="article-media actual-media"><img src="${escape(media(p.image_key))}" alt="${escape(p.title_ko)}" loading="lazy"></figure>`:''}<div class="body-copy ko"><p>${text(p.content_ko)}</p></div><div class="body-copy en"><p>${text(p.content_en||p.content_ko)}</p></div>${photos.length?`<div class="photo-gallery">${photos.map(src=>`<img src="${escape(src)}" alt="${escape(p.title_ko)}" loading="lazy">`).join('')}</div>`:''}${video?`<section class="activity-video" style="margin-top:40px"><h2>${bilingual('활동 영상','Activity video')}</h2><video controls playsinline preload="metadata" poster="${escape(media(p.image_key))}" src="${escape(video)}" style="width:100%;height:auto;border-radius:16px">${bilingual('이 브라우저에서는 영상을 재생할 수 없습니다.','Your browser does not support video playback.')}</video></section>`:''}</div><footer class="article-footer"><div><h2>LINKIMPACT</h2><p>${bilingual('연결은 설계되어야 한다.','Connection must be designed.')}</p></div><div class="footer-nav"><a class="nav-pill" href="#home">← HOME</a><a class="nav-pill" href="#explore">EXPLORE ↗</a><a class="nav-pill" href="#detail-${next.id}">${bilingual('다음','NEXT')} →</a></div></footer></article></section>`;
  }).join('');
  const footerLeaf="<a aria-label=\"NatureLens · 네이처렌즈\" title=\"NatureLens · 네이처렌즈\" href=\"https://naturelens.kr/\" target=\"_blank\" rel=\"noopener noreferrer\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 3c-8 0-14 3-14 9a6 6 0 0 0 6 6c6 0 9-6 8-15Z\"></path><path d=\"M4 21 16 9\"></path><path d=\"M10 15v-4M10 15h4\"></path></svg></a>";
- return responsiveExplore(template).replace(/(<div class="explore-counter"><b>)\d+(<\/b>)/,(_match,open,close)=>open+activities.length+close).replace('<div class="li-social">', '<div class="li-social">'+footerLeaf).replace(/\{\{([A-Z_0-9]+)\}\}/g,(_,key)=>slots[key]??'');
+ return partnershipNavigation(responsiveExplore(template)).replace(/(<div class="explore-counter"><b>)\d+(<\/b>)/,(_match,open,close)=>open+activities.length+close).replace('<div class="li-social">', '<div class="li-social">'+footerLeaf).replace(/\{\{([A-Z_0-9]+)\}\}/g,(_,key)=>slots[key]??'');
 }
 
 /** Keep the geographic plane fully visible; allow dragging after a place zoom. */
@@ -72,5 +72,30 @@ export function responsiveExplore(template: string) {
  #explore .explore-location-picker{display:none;position:absolute;z-index:30;left:18px;right:18px;bottom:58px;width:calc(100% - 36px);padding:13px;border:1px solid #426d4b;border-radius:10px;background:#143320;color:#eaffea;font:inherit;font-size:12px}
  @media(max-width:900px){#explore .explore-location-picker{display:block}#explore .is-zoomed .explore-location-picker{display:none}}
  @media(max-width:600px){#explore .place-marker-card{width:44px}#explore .place-marker-thumb{width:44px;height:44px}#explore .place-marker-count{min-width:18px;height:18px}}
+ </style></head>`);
+}
+
+// Preserve the chapter overlay and the existing language controls; partnership is a direct page link.
+export function partnershipNavigation(template: string) {
+ const langToggle='<div aria-label="Language" class="lang-toggle"><label for="lang-ko">KO</label><label for="lang-en">EN</label></div>';
+ const navEnd='</details>\n</div>\n</header>';
+ const link='<a class="partnership-nav ko" lang="ko" href="/partnership?lang=ko">PARTNERSHIP <span aria-hidden="true">↗</span></a><a class="partnership-nav en" lang="en" href="/partnership?lang=en">PARTNERSHIP <span aria-hidden="true">↗</span></a>';
+ if (!template.includes(langToggle)||!template.includes(navEnd)) return template;
+ return template.replace(langToggle,'').replace(navEnd,'</details>'+link+langToggle+'\n</div>\n</header>')
+  .replace('</head>',`<style id="partnership-navigation">
+ .hero .partnership-nav{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;border:1px solid rgba(255,255,255,.65);border-radius:999px;height:clamp(36px,3.7vw,45px);padding:0 clamp(10px,1.1vw,18px);font-size:clamp(9px,.8vw,12px);font-weight:700;white-space:nowrap;color:#fff;background:rgba(4,17,9,.38);backdrop-filter:blur(8px);transition:background .2s}
+ .hero .partnership-nav:hover,.hero .partnership-nav:focus-visible{background:#a6e8b2;color:#102016}
+ .hero .partnership-nav:focus-visible{outline:2px solid #fff;outline-offset:3px}
+ body.chapters-open .hero .partnership-nav{display:none!important;pointer-events:none!important}
+ @media(min-width:761px) and (max-width:1050px){.hero .header{grid-template-columns:auto minmax(0,1fr) auto!important}}
+ @media(max-width:760px){
+ .hero .header{grid-template-columns:36px minmax(0,1fr) 36px!important;grid-template-rows:auto auto!important;row-gap:8px!important;padding:9px 10px!important}
+ .hero .header .audio{grid-column:1;grid-row:1}
+ .hero .header .brand{grid-column:2;grid-row:1}
+ .hero .header-right{grid-column:1/-1;grid-row:2;justify-self:center!important;max-width:100%;gap:6px!important}
+ .hero .partnership-nav{height:34px;padding:0 10px;font-size:10px}
+ body.chapters-open .hero .header-right{grid-row:1}
+ }
+ @media(max-width:340px){.hero .header-right{gap:4px!important}.hero .partnership-nav{font-size:9px;padding:0 8px}}
  </style></head>`);
 }
