@@ -36,3 +36,12 @@ test('Partnership page uses the actual Iksan survey aggregates and distinguishes
  for(const m of page.matchAll(/href="#([^"]+)"/g))assert.ok(ids.has(m[1]),m[1]);
  for(const m of page.matchAll(/src="(\/[^"]+)"/g))assert.ok(fs.existsSync('public'+m[1]),m[1]);
 });
+
+test('Public PDF is available in both languages, with no source report attachment',()=>{
+ const path='/reports/naturelens-iksan-2026-public-report.pdf';
+ assert.equal(page.split('href="'+path+'" download').length-1,2);
+ const pdf=fs.readFileSync('public'+path);
+ assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
+ assert.ok(pdf.length>10000 && pdf.length<1000000);
+ assert.match(page,/민감 위치 및 개인 작성자 정보 제외/);
+});
