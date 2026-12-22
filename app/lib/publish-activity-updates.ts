@@ -102,6 +102,25 @@ export async function reviseEditorialArticles(db:D1Database) {
  }
 }
 
+export async function retireExpiredNotices(db:D1Database) {
+ const notices=[
+  {id:25,title:'카카오 같이가치 모금 캠페인이 시작되었습니다'},
+  {id:41,title:'[모집] 야생 친구를 찾습니다 — 추석 도시생태 탐사게임 & 네트워킹'},
+ ];
+ for(const notice of notices) {
+  const key=`content:notice-${notice.id}:retired:20261222:v1`;
+  if(await db.prepare('SELECT value FROM front_settings WHERE key=?').bind(key).first()) continue;
+  const row=await db.prepare("SELECT * FROM posts WHERE id=? AND type='notice' AND title_ko=?").bind(notice.id,notice.title).first<{id:number}>();
+  if(!row) continue;
+  const now=new Date().toISOString();
+  await db.batch([
+   db.prepare('INSERT OR IGNORE INTO front_settings(key,value) SELECT ?,? WHERE NOT EXISTS(SELECT 1 FROM front_settings WHERE key=?)').bind(key+':backup',JSON.stringify(row),key),
+   db.prepare("UPDATE posts SET status='draft',is_pinned=0,updated_at=? WHERE id=? AND type='notice' AND NOT EXISTS(SELECT 1 FROM front_settings WHERE key=?)").bind(now,row.id,key),
+   db.prepare('INSERT OR IGNORE INTO front_settings(key,value) VALUES(?,?)').bind(key,now),
+  ]);
+ }
+}
+
 export async function publishEditorialArticles(db:D1Database) {
  for(const a of editorialArticles) {
   if(await db.prepare('SELECT value FROM front_settings WHERE key=?').bind(a.key).first()) continue;
@@ -116,4 +135,5 @@ export async function publishEditorialArticles(db:D1Database) {
  }
  await reviseEditorialArticles(db);
  await trimPublishedBamboo(db);
+ await retireExpiredNotices(db);
 }
