@@ -1,4 +1,5 @@
 /* Shared public-page layout, including genuine narrow iframe viewports for review. */
+.hero-utility-row{display:contents}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:24px}
 html[data-li-layout] :is(img,video,svg,canvas){max-width:100%}
 html[data-li-layout] :is(.wrap,.hero-main,.hero-partner,.article-inner,.section-title>*,.intro-grid>*,.program-head>*,.process article,.deliverables article,.chart-card,.species-content){min-width:0}
@@ -54,6 +55,7 @@ html[data-li-layout] :is(.actions,.data-actions,.hero-actions,.program-actions){
  html[data-li-layout=watch] .catalog-controls .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
  html[data-li-layout=watch] .filter{font-size:12px;padding:8px 5px;white-space:normal}
  html[data-li-layout=watch] .species-name,html[data-li-layout=watch] .species-name .en{font-size:15px;line-height:1.45}
+ html[data-li-layout=watch] :is(.protect,.image-label){max-width:calc(100% - 12px);white-space:normal;overflow-wrap:break-word;line-height:1.4}
  html[data-li-layout=watch] .species-content .latin{overflow-wrap:anywhere;line-height:1.5}
  html[data-li-layout=watch] .species-dialog{width:calc(100% - 24px);max-width:940px;max-height:calc(100dvh - 24px);margin:auto;padding:0;overflow:auto}
  html[data-li-layout=watch] .dialog-head{gap:10px;font-size:12px}
@@ -66,6 +68,9 @@ html[data-li-layout] :is(.actions,.data-actions,.hero-actions,.program-actions){
  html[data-li-layout=front] .hero{min-height:100svh!important;height:auto!important;display:flex!important;flex-direction:column!important;padding-top:136px!important}
  html[data-li-layout=front] .hero .hero-card{position:relative!important;inset:auto!important;transform:none!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:auto!important;max-width:none!important;max-height:none!important;overflow:visible!important;margin:clamp(38px,11svh,110px) 18px 32px!important}
  html[data-li-layout=front] .hero .hero-card h1{font-size:clamp(27px,7.7vw,42px)!important;max-width:none!important;line-height:1.24!important;overflow-wrap:break-word!important}
+ html[data-li-layout=front] .hero .hero-utility-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;margin:0 18px 24px!important;min-height:44px!important}
+ html[data-li-layout=front] .hero .hero-utility-row :is(.year-mark,.share){position:static!important;inset:auto!important;transform:none!important;margin:0!important;flex-shrink:0!important}
+ html[data-li-layout=front] .hero .hero-utility-row .share{width:44px!important;height:44px!important;min-height:44px!important}
  html[data-li-layout=front] .hero .hero-card p{font-size:14px!important;line-height:1.8!important;max-width:none!important}
  html[data-li-layout=front] .hero .li-site-footer{position:relative!important;inset:auto!important;margin-top:auto!important;width:100%!important;grid-template-columns:minmax(0,1fr)!important;padding:18px 18px max(20px,env(safe-area-inset-bottom))!important}
  html[data-li-layout=front] .hero .li-footer-links{flex-wrap:wrap!important;white-space:normal!important;justify-content:flex-start!important;gap:8px 16px!important}
