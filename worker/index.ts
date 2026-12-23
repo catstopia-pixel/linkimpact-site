@@ -35,15 +35,6 @@ const worker = {
       return new Response(`<!doctype html><html><head><title>LINKIMPACT responsive preview</title></head><body style="margin:0;background:#ddd"><nav style="height:40px">${[360,390,768,1440].map(w=>`<a style="margin:12px" href="?width=${w}">${w}px</a>`).join("")}</nav><iframe title="LINKIMPACT ${width}px" src="/" style="width:${width}px;height:844px;border:0;display:block"></iframe></body></html>`, {headers:{"Content-Type":"text/html; charset=utf-8","X-Robots-Tag":"noindex","Cache-Control":"no-store"}});
     }
 
-    // Temporary read-only responsive QA, enabled on the isolated preview host only.
-    if (url.hostname === "partnership-navigation-bilingual-20261223-linkimpact-site.catstopia.workers.dev" && url.pathname === "/__preview-qa") {
-      const width = [320,360,390,768,1024,1440].includes(Number(url.searchParams.get("width"))) ? Number(url.searchParams.get("width")) : 390;
-      const page = url.searchParams.get("page") === "cooperation" ? "/partnership/cooperation" : "/partnership";
-      const lang = url.searchParams.get("lang") === "en" ? "en" : "ko";
-      const src = page+"?lang="+lang+"&review=nav-bilingual-v1";
-      return new Response(`<!doctype html><html><head><title>LINKIMPACT responsive preview</title></head><body style="margin:0;background:#ddd"><nav style="height:40px">${[320,360,390,768,1024,1440].map(w=>`<a style="margin:8px" href="?width=${w}&page=${url.searchParams.get("page")==="cooperation"?"cooperation":"data"}&lang=${lang}">${w}px</a>`).join("")}</nav><iframe title="LINKIMPACT ${width}px" src="${src}" style="width:${width}px;height:844px;border:0;display:block"></iframe></body></html>`, {headers:{"Content-Type":"text/html; charset=utf-8","X-Robots-Tag":"noindex","Cache-Control":"no-store"}});
-    }
-
     if (url.pathname === "/_vinext/image") {
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];
       return handleImageOptimization(request, {
