@@ -57,8 +57,17 @@ test('Data-first page has 27 report-derived taxa and a bilingual cooperation lan
  assert.equal(records.find(r=>r.ko==='삵').date,'2026.11.08');
  assert.equal(records.find(r=>r.ko==='황조롱이').hasReportDate,false);
  assert.ok(records.every(r=>r.hasReportDate||r.date==='2026.11.07–08'));
- assert.equal(records.filter(r=>r.image).length,8);
- assert.ok(records.filter(r=>r.image).every(r=>r.image.startsWith('https://')&&r.credit?.licenseUrl.startsWith('https://creativecommons.org/')));
+ assert.equal(records.filter(r=>r.image).length,27);
+ assert.ok(records.every(r=>r.credit?.url.startsWith('https://commons.wikimedia.org/wiki/File:')&&r.credit?.author&&r.credit?.license&&r.credit?.licenseUrl.startsWith('https://creativecommons.org/')));
+ const cached=records.filter(r=>r.image.startsWith('/partnership/reference-photos/'));
+ assert.equal(cached.length,19);
+ assert.ok(cached.every(r=>fs.existsSync('public'+r.image)&&fs.readFileSync('public'+r.image).subarray(0,3).equals(Buffer.from([0xff,0xd8,0xff]))));
+ assert.ok(records.every(r=>r.image.startsWith('https://')||r.image.startsWith('/partnership/reference-photos/')));
+ const cards=[...page.matchAll(/<button type="button" class="species-card" data-id="(\d+)"[\s\S]*?<\/button>/g)];
+ assert.equal(cards.length,27);
+ for(const [,id] of cards){const r=records.find(r=>r.id===Number(id));const card=cards.find(c=>c[1]===id)[0];assert.ok(card.includes('src="'+r.image+'"'));assert.ok(card.includes('종 참고 이미지')&&card.includes('Reference photo'));assert.ok(!card.includes('현장 기록 · 사진 비공개'))}
+ assert.match(page,/실제 익산 현장 촬영본이 아닙니다/);
+ assert.match(page,/not Iksan field photographs/);
  assert.match(page,/object-position:50% 38%/);
  assert.match(page,/\.species-image\{[^}]*aspect-ratio:4\/3;overflow:hidden/);
  assert.match(page,/\.species-card img\{[^}]*height:100%;aspect-ratio:4\/3/);
