@@ -68,3 +68,17 @@ test('Data-first page has 27 report-derived taxa and a bilingual cooperation lan
  assert.match(landing,/href="\/partnership\?lang=ko"/);
  assert.match(landing,/기업협력 문의하기/);
 });
+
+test('Both partner pages have bilingual, above-the-fold cross-navigation and responsive action groups',()=>{
+ const hero=page.match(/<section class="data-hero">[\s\S]*?<\/section>/)[0];
+ assert.match(hero,/class="hero-partner"/);
+ assert.match(hero,/기업 협력 보기/);
+ assert.match(hero,/View partnerships/);
+ for(const lang of ['ko','en'])assert.ok(hero.includes('href="/partnership/cooperation?lang='+lang+'"'));
+ const landing=fs.readFileSync('app/partnership/cooperation/template.html','utf8');
+ const program=landing.match(/<section id="program" class="program">[\s\S]*?<\/section>/)[0];
+ for(const lang of ['ko','en'])assert.ok(program.includes('href="/partnership?lang='+lang+'"'));
+ assert.match(program,/WILD WATCH 기록 보기/);
+ assert.match(landing,/class="actions hero-actions"/);
+ assert.match(landing,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+});
