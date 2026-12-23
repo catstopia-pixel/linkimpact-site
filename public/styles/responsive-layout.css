@@ -116,3 +116,16 @@ html[data-li-layout=front] #support .support-copy h1{word-break:keep-all!importa
  html[data-li-layout=watch] .species-grid{grid-template-columns:minmax(0,1fr)}
  html[data-li-layout=cooperation] .process{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Finish primary CTA alignment and readable organization details on phones. */
+html[data-li-layout=front] .hero-card .learn{display:flex!important;align-items:center!important;justify-content:center!important;min-height:48px!important;padding:12px 18px!important;font-size:13px!important;letter-spacing:0!important;line-height:1.4!important;text-align:center!important}
+html[data-li-layout=front] .hero-card .learn span{font-size:inherit!important;line-height:inherit!important}
+html[data-li-layout=front] .hero-card .learn i{display:none!important}
+@media(max-width:780px){
+ html[data-li-layout=front] .hero .header{grid-template-columns:44px minmax(0,1fr) 44px!important}
+ html[data-li-layout=front] .hero .header .audio{min-width:44px!important;min-height:44px!important;justify-content:center!important}
+ html[data-li-layout=front] .hero .chapters-menu>summary{justify-content:center!important}
+ html[data-li-layout=front] .hero .li-footer-brand{font-size:14px!important}
+ html[data-li-layout=front] .hero .li-footer-info{font-size:11px!important;line-height:1.65!important}
+ html[data-li-layout=front] .hero .li-footer-links{font-size:11px!important;gap:8px 14px!important}
+}
