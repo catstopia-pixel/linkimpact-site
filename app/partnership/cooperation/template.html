@@ -21,27 +21,97 @@ html[lang=ko] .en,html[lang=en] .ko{display:none!important}a{color:inherit;text-
 @media(max-width:780px){.wrap{width:calc(100% - 36px)}.hero{min-height:78svh;padding:120px 0 42px}.header{padding:18px;gap:12px;flex-wrap:wrap}.brand{font-size:19px}.nav{gap:6px}.nav a{padding:7px 10px;font-size:10px}.intro-grid,.case-grid,.portal-body{grid-template-columns:1fr;gap:24px}.program-head{display:block}.process{grid-template-columns:repeat(2,minmax(0,1fr))}.process article{padding:20px 13px}.deliverables{grid-template-columns:1fr;gap:12px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:20px 16px;border-bottom:1px solid #ffffff23}.feature img{height:220px}.report th,.report td{padding:8px;font-size:12px}.portal-body{padding:18px}.portal-head{padding:18px}.intro-grid p,.section-copy{font-size:15px}.hero h1{font-size:clamp(49px,11vw,85px)}}
 @media(max-width:380px){.header{gap:8px}.brand{font-size:17px}.nav a{padding:6px 8px}.metric span{font-size:12px}.legend{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero video{display:none}}
-.hero .partnership-field-hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:0}.hero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(3,22,11,.86),rgba(4,22,12,.53) 46%,rgba(3,18,10,.16)),linear-gradient(0deg,rgba(0,0,0,.32),transparent 60%)}.hero .wrap{position:relative;z-index:2}.hero .header{z-index:4}.hero h1{font-size:clamp(49px,8.5vw,118px);letter-spacing:-.06em}.hero .label{color:#dcf2d9}.hero{min-height:76svh}.field-credit{position:absolute;right:20px;bottom:14px;z-index:2;color:#fff;font-size:11px;text-shadow:0 1px 3px #000}.program .process article{background:#fff}.program .deliverables article{background:#f5f8f2}@media(max-width:780px){.hero{min-height:78svh}.hero .partnership-field-hero{object-position:60% center}.hero:after{background:linear-gradient(90deg,rgba(3,22,11,.84),rgba(4,22,12,.48)),linear-gradient(0deg,rgba(0,0,0,.3),transparent)}.hero h1{font-size:clamp(48px,12vw,82px)}.field-credit{font-size:10px;bottom:8px}}</style>
+.hero .partnership-field-hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:0}.hero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(3,22,11,.86),rgba(4,22,12,.53) 46%,rgba(3,18,10,.16)),linear-gradient(0deg,rgba(0,0,0,.32),transparent 60%)}.hero .wrap{position:relative;z-index:2}.hero .header{z-index:4}.hero h1{font-size:clamp(49px,8.5vw,118px);letter-spacing:-.06em}.hero .label{color:#dcf2d9}.hero{min-height:76svh}.field-credit{position:absolute;right:20px;bottom:14px;z-index:2;color:#fff;font-size:11px;text-shadow:0 1px 3px #000}.program .process article{background:#fff}.program .deliverables article{background:#f5f8f2}@media(max-width:780px){.hero{min-height:78svh}.hero .partnership-field-hero{object-position:60% center}.hero:after{background:linear-gradient(90deg,rgba(3,22,11,.84),rgba(4,22,12,.48)),linear-gradient(0deg,rgba(0,0,0,.3),transparent)}.hero h1{font-size:clamp(48px,12vw,82px)}.field-credit{font-size:10px;bottom:8px}}
+/* Matched Korean/English rhythm, direct record navigation and responsive CTA rows. */
+.wrap,.program-head>*,.intro-grid>*,.deliverables article,.process article{min-width:0}
+html[lang=ko] :is(h1,h2,h3,p,.button){word-break:keep-all;overflow-wrap:break-word}
+html[lang=en] :is(h1,h2,h3,p,.button){word-break:normal;overflow-wrap:break-word}
+.header{flex-wrap:nowrap;gap:10px}
+.nav{flex-shrink:0;gap:8px}
+.nav a{padding:8px 12px;line-height:1.4}
+.hero{padding:128px 0 66px;min-height:76svh;align-items:center}
+.hero h1{font-size:clamp(44px,7.9vw,112px);line-height:1.015;letter-spacing:-.055em}
+.hero p{font-size:clamp(16px,1.8vw,23px);line-height:1.62;margin-top:22px;min-height:3.24em}
+.hero .actions{margin-top:25px;gap:10px}
+.hero-actions{display:grid;grid-template-columns:repeat(3,max-content);align-items:center}
+.hero-actions .button,.program-actions .button{white-space:nowrap;gap:9px;padding:13px 20px;line-height:1.4;min-height:45px;font-size:13px}
+.intro-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,4.5vw,55px)}
+.intro h2,.contact h2,.program> .wrap>h2{font-size:clamp(30px,4vw,53px);line-height:1.22;letter-spacing:-.044em;text-wrap:balance}
+html[lang=en] .intro h2,html[lang=en] .contact h2,html[lang=en] .program> .wrap>h2{font-size:clamp(29px,3.7vw,49px);letter-spacing:-.035em}
+.intro-grid p,.program .section-copy{font-size:clamp(15px,1.4vw,17px);line-height:1.8}
+.program-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.program-head h2{font-size:clamp(40px,5.6vw,78px);line-height:1.04;margin-bottom:9px}
+.program-head h3{font-size:clamp(20px,2.3vw,29px);line-height:1.3}
+html[lang=en] .program-head h3{font-size:clamp(19px,2.1vw,27px);letter-spacing:-.035em}
+.program-actions{display:grid;grid-template-columns:repeat(2,max-content);align-items:center;gap:9px}
+.program-actions .program-outline{background:transparent;color:var(--green);border-color:#43845a}
+.process article{display:flex;flex-direction:column;padding:24px 20px}
+.process h3{font-size:clamp(17px,1.7vw,22px);line-height:1.25;margin:10px 0 9px}
+.process p,.deliverables p{line-height:1.65}
+.deliverables article{display:flex;flex-direction:column;gap:10px;padding:24px}
+.deliverables h3{font-size:clamp(19px,2vw,26px);line-height:1.25;text-wrap:balance}
+.program> .wrap>h2{margin-bottom:24px}
+.field-credit{max-width:calc(100% - 36px);text-align:right}
+@media(min-width:781px) and (max-width:1050px){
+ .program-head{grid-template-columns:minmax(0,1fr);gap:18px}.program-actions{justify-content:start}
+}
+@media(max-width:780px){
+ .header{padding:14px 18px;gap:8px}
+ .brand{font-size:17px}
+ .nav{gap:6px}.nav a{font-size:10px;padding:7px 9px}
+ .hero{min-height:74svh;padding:99px 0 53px}
+ .hero h1{font-size:clamp(37px,10.6vw,67px);line-height:1.035}
+ .hero p{font-size:15px;line-height:1.6;margin-top:19px;min-height:4.8em}
+ .hero-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:440px}
+ .hero-actions .record-button{grid-column:1/-1}
+ .hero-actions .button{justify-content:center;width:100%;min-height:43px;font-size:12px;padding:10px 8px;gap:7px}
+ .hero .actions{margin-top:19px}
+ .field-credit{right:18px;bottom:11px}
+ .intro-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .intro,.program,.contact{padding:52px 0}
+ .intro h2,.contact h2,.program> .wrap>h2{font-size:30px}
+ html[lang=en] .intro h2,html[lang=en] .contact h2,html[lang=en] .program> .wrap>h2{font-size:29px}
+ .program-head{grid-template-columns:minmax(0,1fr);gap:16px}
+ .program-head h2{font-size:46px}
+ .program-head h3{font-size:21px}
+ html[lang=en] .program-head h3{font-size:20px}
+ .program-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .program-actions .record-button{grid-column:1/-1}
+ .program-actions .program-outline{grid-column:1/-1}
+ .program-actions .button{font-size:12px;padding:11px 9px;min-height:43px}
+ .program .section-copy{margin-top:16px;font-size:15px}
+ .process{margin:28px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .process article{padding:17px 13px}
+ .process h3{font-size:17px}
+ .process p,.deliverables p{font-size:13px;line-height:1.65}
+ .deliverables article{padding:18px}
+ .deliverables h3{font-size:21px}
+ .contact .actions{gap:9px;flex-wrap:wrap}
+ .contact .button{font-size:13px;gap:8px;padding:12px 15px}
+}
+@media(max-width:380px){.header{padding-inline:14px}.brand{font-size:16px}.nav{gap:5px}.nav a{padding:6px 8px}.hero h1{font-size:clamp(35px,10.5vw,41px)}}
+
+</style>
 </head>
 <body>
 <main>
 <section class="hero">
 <img class="partnership-field-hero" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Forest_sunrise.jpg/1280px-Forest_sunrise.jpg" alt="아침 햇살이 들고 안개가 낀 숲 풍경" referrerpolicy="no-referrer" fetchpriority="high">
-<header class="header"><a class="brand ko" href="/?intro=skip&lang=ko"><b>LINK</b>IMPACT</a><a class="brand en" href="/?intro=skip&lang=en"><b>LINK</b>IMPACT</a><nav class="nav" aria-label="Navigation"><a class="ko" href="/?intro=skip&lang=ko">← HOME</a><a class="en" href="/?intro=skip&lang=en">← HOME</a><a class="active ko" href="/partnership?lang=ko">DATA</a><a class="active en" href="/partnership?lang=en">DATA</a><a class="ko" aria-label="English" href="?lang=en">EN</a><a class="en" aria-label="한국어" href="?lang=ko">KO</a></nav></header>
-<div class="wrap"><div class="label">LINKIMPACT PARTNERSHIP</div><h1>Together for a<br>Living Planet.</h1><p class="ko">기업의 참여가 자연의 변화로 이어지도록.<br>보이지 않는 생명을 발견하고, 살아갈 환경을 함께 지킵니다.</p><p class="en">Turn corporate participation into action for nature.<br>Discover overlooked wildlife and protect the places it calls home.</p><div class="actions"><a class="button" href="#program"><span class="ko">협력 프로그램</span><span class="en">Explore the program</span> ↓</a><a class="button outline" href="#contact"><span class="ko">기업협력 문의</span><span class="en">Become a partner</span> ↗</a></div></div><div class="field-credit"><a href="https://commons.wikimedia.org/wiki/File:Forest_sunrise.jpg" target="_blank" rel="noopener noreferrer"><span class="ko">숲 풍경 참고 이미지 · Peter Heeling / CC0</span><span class="en">Forest illustration photograph · Peter Heeling / CC0</span></a></div>
+<header class="header"><a class="brand ko" href="/?intro=skip&lang=ko"><b>LINK</b>IMPACT</a><a class="brand en" href="/?intro=skip&lang=en"><b>LINK</b>IMPACT</a><nav class="nav" aria-label="Navigation"><a class="ko" href="/?intro=skip&lang=ko">← HOME</a><a class="en" href="/?intro=skip&lang=en">← HOME</a><a class="active ko" href="/partnership?lang=ko">WILD WATCH</a><a class="active en" href="/partnership?lang=en">WILD WATCH</a><a class="ko" aria-label="English" href="?lang=en">EN</a><a class="en" aria-label="한국어" href="?lang=ko">KO</a></nav></header>
+<div class="wrap"><div class="label">LINKIMPACT PARTNERSHIP</div><h1>Together for a<br>Living Planet.</h1><p class="ko">기업의 참여가 자연의 변화로 이어지도록.<br>보이지 않는 생명을 발견하고, 살아갈 환경을 함께 지킵니다.</p><p class="en">Turn corporate participation into action for nature.<br>Discover wildlife and protect its habitats.</p><div class="actions hero-actions"><a class="button record-button ko" href="/partnership?lang=ko">WILD WATCH 기록 보기 <span aria-hidden="true">↗</span></a><a class="button record-button en" href="/partnership?lang=en">View WILD WATCH records <span aria-hidden="true">↗</span></a><a class="button outline" href="#program"><span class="ko">협력 프로그램</span><span class="en">Our program</span> <span aria-hidden="true">↓</span></a><a class="button outline" href="#contact"><span class="ko">기업협력 문의</span><span class="en">Partner inquiry</span> <span aria-hidden="true">↗</span></a></div></div><div class="field-credit"><a href="https://commons.wikimedia.org/wiki/File:Forest_sunrise.jpg" target="_blank" rel="noopener noreferrer"><span class="ko">숲 풍경 참고 이미지 · Peter Heeling / CC0</span><span class="en">Forest illustration photograph · Peter Heeling / CC0</span></a></div>
 </section>
 <section class="intro"><div class="wrap intro-grid"><div><div class="label">OUR APPROACH</div><h2 class="ko">자연보전의 시작은<br>관심에서 기록으로.</h2><h2 class="en">Conservation starts with attention.</h2></div><p class="ko">링크임팩트는 기업의 환경보전 목표를 현장 활동과 연결합니다. 생물의 존재를 확인하고 서식지 이용을 관찰하며 데이터를 축적함으로써, 자연을 어떻게 지켜야 하는지 함께 고민합니다. 전문 생태조사, 자동 모니터링, 시민과학을 연결해 장기적인 보전의 기반을 만드는 것이 우리의 방향입니다.</p><p class="en">LINKIMPACT connects companies' conservation goals with field action. By recording wildlife and observing how habitats are used, we build evidence to inform conservation. Our approach brings together professional surveys, automated monitoring and citizen science as the foundation for long-term stewardship.</p></div></section>
-<section id="program" class="program"><div class="wrap"><div class="program-head"><div><div class="label">FEATURED PROGRAM</div><h2>WILD WATCH</h2><h3 class="ko">기업 생물다양성 모니터링</h3><h3 class="en">Corporate biodiversity monitoring</h3></div><a class="button" href="#contact"><span class="ko">협력 설계 문의</span><span class="en">Discuss a partnership</span> ↗</a></div><p class="section-copy ko">기업 사업장 인근 녹지, 생태복원지, 지역의 자연 서식지를 대상으로 현장 여건에 맞는 조사와 장기 관측을 설계합니다. 후원과 공동사업 모두 가능하도록 관심 지역, 기간, 목표를 함께 협의합니다.</p><p class="section-copy en">We design surveys and longer-term observation around corporate green spaces, restoration sites and local habitats. Sponsorship and joint projects can be tailored to the location, duration and purpose.</p>
+<section id="program" class="program"><div class="wrap"><div class="program-head"><div><div class="label">FEATURED PROGRAM</div><h2>WILD WATCH</h2><h3 class="ko">기업 생물다양성 모니터링</h3><h3 class="en">Corporate biodiversity monitoring</h3></div><div class="program-actions"><a class="button record-button ko" href="/partnership?lang=ko">WILD WATCH 기록 보기 <span aria-hidden="true">↗</span></a><a class="button record-button en" href="/partnership?lang=en">View WILD WATCH records <span aria-hidden="true">↗</span></a><a class="button program-outline" href="#contact"><span class="ko">협력 설계 문의</span><span class="en">Discuss a project</span> <span aria-hidden="true">↗</span></a></div></div><p class="section-copy ko">기업 사업장 인근 녹지와 생태복원지에서 야생동물의 출현과 활동 흔적을 기록하는 생물다양성 모니터링 프로그램입니다. 현장 조사와 무인카메라 운영을 통해 데이터를 축적하고, 그 결과를 생태 리포트와 데이터 페이지로 공유합니다. 후원 또는 공동사업의 지역, 기간, 목표를 함께 설계합니다.</p><p class="section-copy en">WILD WATCH documents wildlife and activity signs in corporate green spaces and restoration sites. Field surveys and camera monitoring build evidence shared through ecological reports and data pages. Sponsorship or joint projects are tailored to each location, duration and goal.</p>
 <div class="process">
 <article><small>01 · FIELD</small><h3 class="ko">현장 조사</h3><h3 class="en">Field survey</h3><p class="ko">서식환경, 야생동물 목격과 활동 흔적을 조사하고 관측 지점을 선정합니다.</p><p class="en">Survey habitats, sightings and wildlife signs, then select observation locations.</p></article>
 <article><small>02 · MONITOR</small><h3 class="ko">지속 관측</h3><h3 class="en">Monitoring</h3><p class="ko">무인 적외선 센서카메라로 야간과 은밀한 동물의 기록을 보완합니다.</p><p class="en">Infrared camera traps complement records of nocturnal and elusive wildlife.</p></article>
 <article><small>03 · DATA</small><h3 class="ko">기록·검토</h3><h3 class="en">Record & review</h3><p class="ko">조사 방법과 증거를 구분하고, 전문가 검토와 NatureLens 연계를 단계적으로 추진합니다.</p><p class="en">Preserve methods and evidence, and progressively connect expert review with NatureLens.</p></article>
-<article><small>04 · ACTION</small><h3 class="ko">보전 방향</h3><h3 class="en">Conservation action</h3><p class="ko">관측 결과와 한계를 바탕으로 서식지 관리와 후속 관측을 제안합니다.</p><p class="en">Use findings and their limitations to recommend habitat management and follow-up monitoring.</p></article>
+<article><small>04 · ACTION</small><h3 class="ko">보전 방향</h3><h3 class="en">Action plan</h3><p class="ko">관측 결과와 한계를 바탕으로 서식지 관리와 후속 관측을 제안합니다.</p><p class="en">Use findings and their limitations to recommend habitat management and follow-up monitoring.</p></article>
 </div>
 <div class="deliverables">
 <article><h3 class="ko">생태 리포트</h3><h3 class="en">Ecological report</h3><p class="ko">조사 범위, 확인된 분류군, 증거 유형, 한계와 관리 제안을 담은 결과 자료</p><p class="en">Survey scope, recorded taxa, evidence, limitations and management recommendations.</p></article>
 <article><h3 class="ko">파트너 데이터 페이지</h3><h3 class="en">Partner data page</h3><p class="ko">기업별 관측 현황과 성과 자료를 확인하는 디지털 페이지의 맞춤 구축 제안</p><p class="en">A proposed project-specific digital view of monitoring progress and findings.</p></article>
-<article><h3 class="ko">참여와 성과 확산</h3><h3 class="en">Engagement & communication</h3><p class="ko">협력 범위에 따라 시민과학 참여, 교육, 전시 및 생태 콘텐츠로 연결</p><p class="en">Connect the project to citizen science, learning, exhibitions and wildlife stories as agreed.</p></article>
+<article><h3 class="ko">참여와 성과 확산</h3><h3 class="en">Engagement & impact</h3><p class="ko">협력 범위에 따라 시민과학 참여, 교육, 전시 및 생태 콘텐츠로 연결</p><p class="en">Connect the project to citizen science, learning, exhibitions and wildlife stories as agreed.</p></article>
 </div></div></section>
 <section class="intro"><div class="wrap intro-grid"><div><div class="label">FIELD DATA</div><h2 class="ko">데이터로 확인하는 현장 기록</h2><h2 class="en">See the field evidence</h2></div><div><p class="ko">익산 실증 조사 데이터와 종별 참고 사진, 생태 리포트를 확인해보세요.</p><p class="en">Explore the real Iksan survey data, species reference photographs and ecological report.</p><div class="actions"><a class="button ko" href="/partnership?lang=ko">조사 데이터 보기 ↗</a><a class="button en" href="/partnership?lang=en">Explore the data ↗</a></div></div></div></section><section class="program"><div class="wrap"><div class="label">PARTNERSHIP OPTIONS</div><h2 class="ko">기업과 함께하는 방식</h2><h2 class="en">Ways to partner</h2><div class="deliverables"><article><h3 class="ko">관측 프로젝트 후원</h3><h3 class="en">Sponsor monitoring</h3><p class="ko">장비 설치, 반복 조사, 데이터 정리와 결과 리포트를 지원합니다. 관심 지역과 기간에 따라 협의합니다.</p><p class="en">Support field equipment, repeat surveys, data processing and reporting, tailored by region and duration.</p></article><article><h3 class="ko">기업 맞춤 공동사업</h3><h3 class="en">Build a joint project</h3><p class="ko">사업장 인근 녹지·복원지에 맞춰 조사 및 관측 과제를 공동 설계하고 성과 자료를 제공합니다.</p><p class="en">Co-design a survey and monitoring project around business sites or restoration areas.</p></article><article><h3 class="ko">임직원 시민과학</h3><h3 class="en">Employee citizen science</h3><p class="ko">시민 생태탐사, NatureLens 기록 활동 및 결과 공유 프로그램을 연계합니다.</p><p class="en">Connect employee participation to field exploration, NatureLens records and shared findings.</p></article></div></div></section><section class="contact" id="contact"><div class="wrap"><div class="label">BECOME A PARTNER</div><h2 class="ko">다음 관측의<br>파트너가 되어주세요.</h2><h2 class="en">Become a partner<br>for the next discovery.</h2><p class="ko">기업의 ESG 목표, 관심 지역과 협력 기간을 알려주세요. 현장 조사, 서식지 보전, 임직원 시민과학 및 성과 공유 등 필요한 활동과 범위를 함께 논의합니다.</p><p class="en">Tell us your ESG goals, region of interest and preferred timeline. Together we can discuss surveys, habitat conservation, employee citizen science and reporting.</p><div class="actions"><a class="button ko" href="mailto:hyojoon0310@linkimpact.or.kr?subject=LINKIMPACT%20WILD%20WATCH%20기업협력%20문의">기업협력 문의하기 ↗</a><a class="button en" href="mailto:hyojoon0310@linkimpact.or.kr?subject=LINKIMPACT%20WILD%20WATCH%20Partnership%20Inquiry">Partner inquiry ↗</a><a class="button outline" href="https://naturelens.kr/" target="_blank" rel="noopener noreferrer">NatureLens ↗</a></div></div></section>
 </main>
