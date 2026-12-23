@@ -8,6 +8,14 @@ html[data-li-layout][lang=ko] :is(h1,h2,h3,p,li,dd,.species-name){word-break:kee
 html[data-li-layout][lang=en] :is(h1,h2,h3,p,li,dd,.species-name){word-break:normal;hyphens:manual}
 html[data-li-layout] :is(.button,.nav a,.nav-pill,button.filter){box-sizing:border-box;max-width:100%;text-align:center;justify-content:center;line-height:1.4}
 html[data-li-layout] :is(.actions,.data-actions,.hero-actions,.program-actions){align-items:stretch}
+
+/* Let long translated stories determine hero height rather than overlap the footer. */
+html[data-li-layout=front] .hero{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:1fr auto auto!important;min-height:100svh!important;height:auto!important;padding-top:clamp(120px,15svh,180px)!important}
+html[data-li-layout=front] .hero .hero-card{position:relative!important;inset:auto!important;transform:none!important;width:min(600px,48vw)!important;max-height:none!important;overflow:visible!important;align-self:end!important;margin:clamp(40px,8svh,100px) 8vw 32px auto!important}
+html[data-li-layout=front] .hero .hero-utility-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;min-height:44px!important;margin:0 clamp(18px,3vw,42px) 24px!important}
+html[data-li-layout=front] .hero .hero-utility-row :is(.year-mark,.share){position:static!important;inset:auto!important;transform:none!important;margin:0!important;flex-shrink:0!important}
+html[data-li-layout=front] .hero .li-site-footer{position:relative!important;inset:auto!important;width:100%!important;margin-top:0!important}
+
 @media(max-width:1024px){
  html[data-li-layout=front] .hero .hero-card{max-width:min(560px,calc(100% - 36px))!important}
  html[data-li-layout=front] .hero .hero-card h1{max-width:none!important;overflow-wrap:break-word!important}
